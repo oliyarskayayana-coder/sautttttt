@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Сакура та весняний сад — Інтерактивна сцена</title>
+  <title>Весняний сад сакури — Атмосфера цвітіння</title>
   <style>
     * {
       box-sizing: border-box;
@@ -20,34 +20,34 @@
     header {
       background: linear-gradient(180deg, #fecdd3 0%, #fff1f2 100%);
       text-align: center;
-      padding: 36px 20px 24px;
+      padding: 40px 20px 26px;
       border-bottom: 2px solid #fda4af;
     }
     h1 {
-      font-size: 2.4rem;
+      font-size: 2.5rem;
       color: #be123c;
       margin-bottom: 8px;
     }
     .subtitle {
       color: #881337;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
     }
     main {
       max-width: 900px;
-      margin: 24px auto 0;
+      margin: 26px auto 0;
       padding: 0 20px;
     }
     .info-section, .interactive-section {
       background: #ffffff;
       border: 1px solid #fecdd3;
       border-radius: 16px;
-      padding: 24px;
+      padding: 26px;
       margin-bottom: 24px;
       box-shadow: 0 8px 24px rgba(225, 29, 72, 0.08);
     }
     h2 {
       color: #e11d48;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       border-bottom: 2px solid #ffe4e6;
       padding-bottom: 6px;
     }
@@ -59,7 +59,7 @@
     }
     .card {
       background: #fff1f2;
-      padding: 16px;
+      padding: 18px;
       border-radius: 12px;
       border-left: 4px solid #f43f5e;
     }
@@ -98,7 +98,6 @@
       top: 45px;
       font-size: 3.4rem;
     }
-    /* Класи анімацій */
     .flutter-anim {
       animation: butterflyFlight 3.5s infinite ease-in-out;
     }
@@ -159,31 +158,32 @@
 <body>
   <header>
     <h1>Весняний сад сакури</h1>
-    <p class="subtitle">Інтерактивна веб-сторінка з анімацією на JavaScript</p>
+    <p class="subtitle">Традиції милування квітами та жива атмосфера весни</p>
   </header>
 
   <main>
     <section class="info-section">
       <h2>Символіка весняного цвітіння</h2>
-      <p>Цвітіння сакури символізує оновлення природи, легкість та гармонію. За допомогою клієнтського JavaScript можна динамічно керувати станом об'єктів без перезавантаження сторінки.</p>
+      <p>У японській культурі період цвітіння сакури — ханамі — символізує оновлення природи, легкість і швидкоплинну красу кожної миті. Весняні сади наповнюються ніжним ароматом пелюсток, теплим світлом ліхтариків і тихим шелестом вітру.</p>
       <div class="cards">
         <div class="card">
-          <h3>Пелюстки сакури</h3>
-          <p>Плавне обертання демонструє роботу CSS-ключових кадрів, активованих через DOM API.</p>
+          <h3>Цвіт сакури</h3>
+          <p>Ніжно-рожеві пелюстки розквітають на кілька днів, нагадуючи про гармонію та пробудження весни.</p>
         </div>
         <div class="card">
           <h3>Весняний метелик</h3>
-          <p>Поєднує циклічний політ та дискретне зміщення координати left по натисканню кнопки.</p>
+          <p>Символ легкості та змін, що пурхає між квітучими гілками у сонячну погоду.</p>
         </div>
         <div class="card">
-          <h3>Святковий ліхтарик</h3>
-          <p>Використовує плавну пульсацію масштабу та світіння через властивість filter.</p>
+          <h3>Садовий ліхтарик</h3>
+          <p>М'яке вечірнє сяйво традиційних ліхтарів створює затишок на алеях вечірнього парку.</p>
         </div>
       </div>
     </section>
 
     <section class="interactive-section">
-      <h2>Панель керування анімацією</h2>
+      <h2>Прогулянка садом</h2>
+      <p style="text-align: center; color: #881337;">Оживіть елементи весняного саду за допомогою кнопок нижче:</p>
       <div class="garden-stage" id="stage">
         <div id="butterfly" class="stage-item">🦋</div>
         <div id="sakura" class="stage-item">🌸</div>
@@ -192,12 +192,12 @@
 
       <div class="controls">
         <button id="btnButterfly">Політ метелика: ВИМК</button>
-        <button id="btnSakura">Обертання сакури: ВИМК</button>
+        <button id="btnSakura">Кружляння сакури: ВИМК</button>
         <button id="btnLantern">Сяйво ліхтарика: ВИМК</button>
-        <button id="btnMove">Змістити метелика праворуч</button>
-        <button id="btnReset">Скинути сцену</button>
+        <button id="btnMove">Перелетіти далі</button>
+        <button id="btnReset">Повернути як було</button>
       </div>
-      <p id="statusBar">Стан сцени: очікування дії користувача</p>
+      <p id="statusBar">Сад у спокої — оберіть дію для елементів</p>
     </section>
   </main>
 
@@ -215,24 +215,42 @@
 
     let butterflyX = 50;
 
-    function toggleElementAnimation(element, button, animClass, label) {
+    function toggleElementAnimation(element, button, animClass, label, statusText) {
       element.classList.toggle(animClass);
       const isEnabled = element.classList.contains(animClass);
       button.textContent = `${label}: ${isEnabled ? 'УВІМК' : 'ВИМК'}`;
       button.classList.toggle('active', isEnabled);
-      statusBar.textContent = `Оновлено: ${label.toLowerCase()} (${isEnabled ? 'активно' : 'вимкнено'})`;
+      statusBar.textContent = isEnabled ? statusText : 'Анімацію призупинено';
     }
 
     btnButterfly.addEventListener('click', () => {
-      toggleElementAnimation(butterfly, btnButterfly, 'flutter-anim', 'Політ метелика');
+      toggleElementAnimation(
+        butterfly,
+        btnButterfly,
+        'flutter-anim',
+        'Політ метелика',
+        'Метелик легко пурхає над квітами'
+      );
     });
 
     btnSakura.addEventListener('click', () => {
-      toggleElementAnimation(sakura, btnSakura, 'spin-anim', 'Обертання сакури');
+      toggleElementAnimation(
+        sakura,
+        btnSakura,
+        'spin-anim',
+        'Кружляння сакури',
+        'Квітка сакури плавно кружляє на вітрі'
+      );
     });
 
     btnLantern.addEventListener('click', () => {
-      toggleElementAnimation(lantern, btnLantern, 'glow-anim', 'Сяйво ліхтарика');
+      toggleElementAnimation(
+        lantern,
+        btnLantern,
+        'glow-anim',
+        'Сяйво ліхтарика',
+        'Вечірній ліхтарик засвітився теплим сяйвом'
+      );
     });
 
     btnMove.addEventListener('click', () => {
@@ -241,7 +259,7 @@
         butterflyX = 50;
       }
       butterfly.style.left = `${butterflyX}px`;
-      statusBar.textContent = `Координата метелика по осі X: ${butterflyX}px`;
+      statusBar.textContent = 'Метелик перелетів на нову гілку';
     });
 
     btnReset.addEventListener('click', () => {
@@ -250,7 +268,7 @@
       lantern.className = 'stage-item';
 
       btnButterfly.textContent = 'Політ метелика: ВИМК';
-      btnSakura.textContent = 'Обертання сакури: ВИМК';
+      btnSakura.textContent = 'Кружляння сакури: ВИМК';
       btnLantern.textContent = 'Сяйво ліхтарика: ВИМК';
 
       btnButterfly.classList.remove('active');
@@ -259,7 +277,7 @@
 
       butterflyX = 50;
       butterfly.style.left = '50px';
-      statusBar.textContent = 'Стан сцени: усі налаштування скинуто';
+      statusBar.textContent = 'Сад у спокої — усе повернуто на початкові місця';
     });
   </script>
 </body>
