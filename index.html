@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сакура та весняний сад — Інтерактивна сцена</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+      color: #4c0519;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+    header {
+      background: linear-gradient(180deg, #fecdd3 0%, #fff1f2 100%);
+      text-align: center;
+      padding: 36px 20px 24px;
+      border-bottom: 2px solid #fda4af;
+    }
+    h1 {
+      font-size: 2.4rem;
+      color: #be123c;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #881337;
+      font-size: 1.05rem;
+    }
+    main {
+      max-width: 900px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+    .info-section, .interactive-section {
+      background: #ffffff;
+      border: 1px solid #fecdd3;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.08);
+    }
+    h2 {
+      color: #e11d48;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #ffe4e6;
+      padding-bottom: 6px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: #fff1f2;
+      padding: 16px;
+      border-radius: 12px;
+      border-left: 4px solid #f43f5e;
+    }
+    .card h3 {
+      color: #be123c;
+      margin-bottom: 6px;
+    }
+    .garden-stage {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      background: linear-gradient(180deg, #ffe4e6 0%, #fce7f3 65%, #fbcfe8 100%);
+      border: 2px dashed #fb7185;
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 18px 0;
+    }
+    .stage-item {
+      position: absolute;
+      user-select: none;
+      transition: left 0.35s ease, transform 0.35s ease;
+    }
+    #butterfly {
+      left: 50px;
+      bottom: 45px;
+      font-size: 3.2rem;
+    }
+    #sakura {
+      left: 50%;
+      top: 40px;
+      transform: translateX(-50%);
+      font-size: 3.8rem;
+    }
+    #lantern {
+      right: 65px;
+      top: 45px;
+      font-size: 3.4rem;
+    }
+    /* Класи анімацій */
+    .flutter-anim {
+      animation: butterflyFlight 3.5s infinite ease-in-out;
+    }
+    .spin-anim {
+      animation: sakuraSpin 7s infinite linear;
+    }
+    .glow-anim {
+      animation: lanternGlow 1.6s infinite alternate ease-in-out;
+    }
+    @keyframes butterflyFlight {
+      0%   { transform: translateY(0) rotate(0deg); }
+      50%  { transform: translateY(-135px) rotate(-14deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+    @keyframes sakuraSpin {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to   { transform: translateX(-50%) rotate(360deg); }
+    }
+    @keyframes lanternGlow {
+      from { transform: scale(1); filter: drop-shadow(0 0 4px #fb7185); }
+      to   { transform: scale(1.18); filter: drop-shadow(0 0 16px #e11d48); }
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    button {
+      background: #f43f5e;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button:hover {
+      background: #e11d48;
+    }
+    button:active {
+      transform: scale(0.96);
+    }
+    button.active {
+      background: #9f1239;
+      box-shadow: 0 0 0 3px #fda4af;
+    }
+    #statusBar {
+      margin-top: 14px;
+      font-weight: 600;
+      color: #9f1239;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Весняний сад сакури</h1>
+    <p class="subtitle">Інтерактивна веб-сторінка з анімацією на JavaScript</p>
+  </header>
+
+  <main>
+    <section class="info-section">
+      <h2>Символіка весняного цвітіння</h2>
+      <p>Цвітіння сакури символізує оновлення природи, легкість та гармонію. За допомогою клієнтського JavaScript можна динамічно керувати станом об'єктів без перезавантаження сторінки.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Пелюстки сакури</h3>
+          <p>Плавне обертання демонструє роботу CSS-ключових кадрів, активованих через DOM API.</p>
+        </div>
+        <div class="card">
+          <h3>Весняний метелик</h3>
+          <p>Поєднує циклічний політ та дискретне зміщення координати left по натисканню кнопки.</p>
+        </div>
+        <div class="card">
+          <h3>Святковий ліхтарик</h3>
+          <p>Використовує плавну пульсацію масштабу та світіння через властивість filter.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="interactive-section">
+      <h2>Панель керування анімацією</h2>
+      <div class="garden-stage" id="stage">
+        <div id="butterfly" class="stage-item">🦋</div>
+        <div id="sakura" class="stage-item">🌸</div>
+        <div id="lantern" class="stage-item">🏮</div>
+      </div>
+
+      <div class="controls">
+        <button id="btnButterfly">Політ метелика: ВИМК</button>
+        <button id="btnSakura">Обертання сакури: ВИМК</button>
+        <button id="btnLantern">Сяйво ліхтарика: ВИМК</button>
+        <button id="btnMove">Змістити метелика праворуч</button>
+        <button id="btnReset">Скинути сцену</button>
+      </div>
+      <p id="statusBar">Стан сцени: очікування дії користувача</p>
+    </section>
+  </main>
+
+  <script>
+    const butterfly = document.getElementById('butterfly');
+    const sakura = document.getElementById('sakura');
+    const lantern = document.getElementById('lantern');
+    const statusBar = document.getElementById('statusBar');
+
+    const btnButterfly = document.getElementById('btnButterfly');
+    const btnSakura = document.getElementById('btnSakura');
+    const btnLantern = document.getElementById('btnLantern');
+    const btnMove = document.getElementById('btnMove');
+    const btnReset = document.getElementById('btnReset');
+
+    let butterflyX = 50;
+
+    function toggleElementAnimation(element, button, animClass, label) {
+      element.classList.toggle(animClass);
+      const isEnabled = element.classList.contains(animClass);
+      button.textContent = `${label}: ${isEnabled ? 'УВІМК' : 'ВИМК'}`;
+      button.classList.toggle('active', isEnabled);
+      statusBar.textContent = `Оновлено: ${label.toLowerCase()} (${isEnabled ? 'активно' : 'вимкнено'})`;
+    }
+
+    btnButterfly.addEventListener('click', () => {
+      toggleElementAnimation(butterfly, btnButterfly, 'flutter-anim', 'Політ метелика');
+    });
+
+    btnSakura.addEventListener('click', () => {
+      toggleElementAnimation(sakura, btnSakura, 'spin-anim', 'Обертання сакури');
+    });
+
+    btnLantern.addEventListener('click', () => {
+      toggleElementAnimation(lantern, btnLantern, 'glow-anim', 'Сяйво ліхтарика');
+    });
+
+    btnMove.addEventListener('click', () => {
+      butterflyX += 65;
+      if (butterflyX > 620) {
+        butterflyX = 50;
+      }
+      butterfly.style.left = `${butterflyX}px`;
+      statusBar.textContent = `Координата метелика по осі X: ${butterflyX}px`;
+    });
+
+    btnReset.addEventListener('click', () => {
+      butterfly.className = 'stage-item';
+      sakura.className = 'stage-item';
+      lantern.className = 'stage-item';
+
+      btnButterfly.textContent = 'Політ метелика: ВИМК';
+      btnSakura.textContent = 'Обертання сакури: ВИМК';
+      btnLantern.textContent = 'Сяйво ліхтарика: ВИМК';
+
+      btnButterfly.classList.remove('active');
+      btnSakura.classList.remove('active');
+      btnLantern.classList.remove('active');
+
+      butterflyX = 50;
+      butterfly.style.left = '50px';
+      statusBar.textContent = 'Стан сцени: усі налаштування скинуто';
+    });
+  </script>
+</body>
+</html>
