@@ -133,7 +133,7 @@
     }
     #bean {
       left: 50%;
-      top: 42px;
+      top: 48px;
       transform: translateX(-50%);
       font-size: 3.4rem;
     }
@@ -142,27 +142,31 @@
       bottom: 44px;
       font-size: 3.5rem;
     }
-    .steam-anim {
-      animation: cupHover 2.8s infinite ease-in-out;
+    /* Нові анімації */
+    .sway-anim {
+      animation: cupSway 2.4s infinite ease-in-out;
     }
-    .roast-anim {
-      animation: beanSpin 5s infinite linear;
+    .hop-anim {
+      animation: beanHop 1.4s infinite ease-in-out;
     }
-    .warm-anim {
-      animation: pastryPulse 1.6s infinite alternate ease-in-out;
+    .swing-anim {
+      transform-origin: top center;
+      animation: croissantSwing 2s infinite ease-in-out;
     }
-    @keyframes cupHover {
-      0%   { transform: translateY(0) rotate(0deg); }
-      50%  { transform: translateY(-95px) rotate(-8deg); }
-      100% { transform: translateY(0) rotate(0deg); }
+    @keyframes cupSway {
+      0%   { transform: translateX(0) rotate(0deg); }
+      25%  { transform: translateX(18px) rotate(10deg); }
+      75%  { transform: translateX(-18px) rotate(-10deg); }
+      100% { transform: translateX(0) rotate(0deg); }
     }
-    @keyframes beanSpin {
-      from { transform: translateX(-50%) rotate(0deg); }
-      to   { transform: translateX(-50%) rotate(360deg); }
+    @keyframes beanHop {
+      0%, 100% { transform: translate(-50%, 0) scale(1); }
+      50%      { transform: translate(-50%, 65px) scale(1.15); }
     }
-    @keyframes pastryPulse {
-      from { transform: scale(1); filter: drop-shadow(0 0 3px #f472b6); }
-      to   { transform: scale(1.2); filter: drop-shadow(0 0 14px #db2777); }
+    @keyframes croissantSwing {
+      0%, 100% { transform: rotate(0deg); }
+      30%      { transform: rotate(18deg); }
+      70%      { transform: rotate(-18deg); }
     }
     .controls-panel {
       display: flex;
@@ -248,9 +252,9 @@
       </div>
 
       <div class="controls-panel">
-        <button id="btnCup">Подача кави: ВИМК</button>
-        <button id="btnBean">Обсмажування зерна: ВИМК</button>
-        <button id="btnCroissant">Аромат випічки: ВИМК</button>
+        <button id="btnCup">Похитування чашки: ВИМК</button>
+        <button id="btnBean">Стрибки зерна: ВИМК</button>
+        <button id="btnCroissant">Погойдування круасана: ВИМК</button>
         <button id="btnShiftCup">Посунути чашку по стійці</button>
         <button id="btnReset">Скинути все</button>
       </div>
@@ -271,23 +275,23 @@
     let cupPosition = 60;
 
     btnCup.addEventListener('click', () => {
-      cup.classList.toggle('steam-anim');
-      const isActive = cup.classList.contains('steam-anim');
-      btnCup.textContent = `Подача кави: ${isActive ? 'УВІМК' : 'ВИМК'}`;
+      cup.classList.toggle('sway-anim');
+      const isActive = cup.classList.contains('sway-anim');
+      btnCup.textContent = `Похитування чашки: ${isActive ? 'УВІМК' : 'ВИМК'}`;
       btnCup.classList.toggle('active', isActive);
     });
 
     btnBean.addEventListener('click', () => {
-      bean.classList.toggle('roast-anim');
-      const isActive = bean.classList.contains('roast-anim');
-      btnBean.textContent = `Обсмажування зерна: ${isActive ? 'УВІМК' : 'ВИМК'}`;
+      bean.classList.toggle('hop-anim');
+      const isActive = bean.classList.contains('hop-anim');
+      btnBean.textContent = `Стрибки зерна: ${isActive ? 'УВІМК' : 'ВИМК'}`;
       btnBean.classList.toggle('active', isActive);
     });
 
     btnCroissant.addEventListener('click', () => {
-      croissant.classList.toggle('warm-anim');
-      const isActive = croissant.classList.contains('warm-anim');
-      btnCroissant.textContent = `Аромат випічки: ${isActive ? 'УВІМК' : 'ВИМК'}`;
+      croissant.classList.toggle('swing-anim');
+      const isActive = croissant.classList.contains('swing-anim');
+      btnCroissant.textContent = `Погойдування круасана: ${isActive ? 'УВІМК' : 'ВИМК'}`;
       btnCroissant.classList.toggle('active', isActive);
     });
 
@@ -304,9 +308,9 @@
       bean.className = 'cafe-item';
       croissant.className = 'cafe-item';
 
-      btnCup.textContent = 'Подача кави: ВИМК';
-      btnBean.textContent = 'Обсмажування зерна: ВИМК';
-      btnCroissant.textContent = 'Аромат випічки: ВИМК';
+      btnCup.textContent = 'Похитування чашки: ВИМК';
+      btnBean.textContent = 'Стрибки зерна: ВИМК';
+      btnCroissant.textContent = 'Погойдування круасана: ВИМК';
 
       btnCup.classList.remove('active');
       btnBean.classList.remove('active');
