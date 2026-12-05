@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Весняний сад сакури — Мистецтво ханамі</title>
+  <title>Світ Кави — Історія, сорти та мистецтво приготування</title>
   <style>
     * {
       box-sizing: border-box;
@@ -11,273 +11,309 @@
       padding: 0;
     }
     body {
-      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-      color: #4c0519;
+      background: #fdf6f6;
+      color: #3b1d26;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       line-height: 1.65;
       padding-bottom: 50px;
     }
     header {
-      background: linear-gradient(180deg, #fecdd3 0%, #fff1f2 100%);
+      background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 50%, #f9a8d4 100%);
       text-align: center;
-      padding: 42px 20px 28px;
-      border-bottom: 2px solid #fda4af;
+      padding: 46px 20px 34px;
+      border-bottom: 2px solid #f472b6;
     }
     h1 {
-      font-size: 2.5rem;
-      color: #be123c;
-      margin-bottom: 8px;
+      font-size: 2.6rem;
+      color: #831843;
+      margin-bottom: 10px;
     }
     .subtitle {
-      color: #881337;
-      font-size: 1.08rem;
+      color: #9d174d;
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto;
     }
     main {
-      max-width: 900px;
-      margin: 26px auto 0;
+      max-width: 920px;
+      margin: 28px auto 0;
       padding: 0 20px;
     }
-    .info-section, .interactive-section {
+    .info-section {
       background: #ffffff;
-      border: 1px solid #fecdd3;
-      border-radius: 16px;
-      padding: 26px;
-      margin-bottom: 24px;
-      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.08);
+      border: 1px solid #fbcfe8;
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 26px;
+      box-shadow: 0 6px 20px rgba(157, 23, 77, 0.06);
     }
-    h2 {
-      color: #e11d48;
+    .info-section h2 {
+      color: #be185d;
       margin-bottom: 14px;
-      border-bottom: 2px solid #ffe4e6;
+      border-bottom: 2px solid #fce7f3;
       padding-bottom: 6px;
     }
-    .cards {
+    .info-section p + p {
+      margin-top: 12px;
+    }
+    .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
     }
     .card {
-      background: #fff1f2;
-      padding: 18px;
-      border-radius: 12px;
-      border-left: 4px solid #f43f5e;
+      background: #fff5f7;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #ec4899;
     }
     .card h3 {
-      color: #be123c;
-      margin-bottom: 6px;
+      color: #9d174d;
+      margin-bottom: 8px;
     }
-    .garden-stage {
+    .facts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .fact-badge {
+      flex: 1 1 180px;
+      background: #fce7f3;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .fact-badge strong {
+      display: block;
+      font-size: 1.4rem;
+      color: #be185d;
+    }
+    /* Інтерактивна вітрина кав'ярні */
+    .interactive-section {
+      background: #ffffff;
+      border: 2px solid #f472b6;
+      border-radius: 14px;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(190, 24, 93, 0.08);
+    }
+    .interactive-section h2 {
+      color: #be185d;
+      margin-bottom: 8px;
+    }
+    .cafe-stage {
       position: relative;
       width: 100%;
       height: 320px;
-      background: linear-gradient(180deg, #ffe4e6 0%, #fce7f3 65%, #fbcfe8 100%);
-      border: 2px dashed #fb7185;
-      border-radius: 14px;
+      background: linear-gradient(180deg, #fff1f2 0%, #fce7f3 75%, #f5d0fe 100%);
+      border-radius: 12px;
+      border: 1px solid #f9a8d4;
       overflow: hidden;
-      margin: 18px 0;
+      margin: 20px 0;
     }
-    .stage-item {
+    .counter-line {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 48px;
+      background: #fbcfe8;
+      border-top: 2px solid #f472b6;
+    }
+    .cafe-item {
       position: absolute;
       user-select: none;
       transition: left 0.35s ease, transform 0.35s ease;
     }
-    #butterfly {
-      left: 50px;
-      bottom: 45px;
-      font-size: 3.2rem;
+    #cup {
+      left: 60px;
+      bottom: 42px;
+      font-size: 3.6rem;
     }
-    #sakura {
+    #bean {
       left: 50%;
-      top: 40px;
+      top: 42px;
       transform: translateX(-50%);
-      font-size: 3.8rem;
-    }
-    #lantern {
-      right: 65px;
-      top: 45px;
       font-size: 3.4rem;
     }
-    .flutter-anim {
-      animation: butterflyFlight 3.5s infinite ease-in-out;
+    #croissant {
+      right: 70px;
+      bottom: 44px;
+      font-size: 3.5rem;
     }
-    .spin-anim {
-      animation: sakuraSpin 7s infinite linear;
+    .steam-anim {
+      animation: cupHover 2.8s infinite ease-in-out;
     }
-    .glow-anim {
-      animation: lanternGlow 1.6s infinite alternate ease-in-out;
+    .roast-anim {
+      animation: beanSpin 5s infinite linear;
     }
-    @keyframes butterflyFlight {
+    .warm-anim {
+      animation: pastryPulse 1.6s infinite alternate ease-in-out;
+    }
+    @keyframes cupHover {
       0%   { transform: translateY(0) rotate(0deg); }
-      50%  { transform: translateY(-135px) rotate(-14deg); }
+      50%  { transform: translateY(-95px) rotate(-8deg); }
       100% { transform: translateY(0) rotate(0deg); }
     }
-    @keyframes sakuraSpin {
+    @keyframes beanSpin {
       from { transform: translateX(-50%) rotate(0deg); }
       to   { transform: translateX(-50%) rotate(360deg); }
     }
-    @keyframes lanternGlow {
-      from { transform: scale(1); filter: drop-shadow(0 0 4px #fb7185); }
-      to   { transform: scale(1.18); filter: drop-shadow(0 0 16px #e11d48); }
+    @keyframes pastryPulse {
+      from { transform: scale(1); filter: drop-shadow(0 0 3px #f472b6); }
+      to   { transform: scale(1.2); filter: drop-shadow(0 0 14px #db2777); }
     }
-    .controls {
+    .controls-panel {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       justify-content: center;
     }
     button {
-      background: #f43f5e;
+      background: #db2777;
       color: #ffffff;
       border: none;
       padding: 10px 18px;
       font-size: 0.95rem;
       font-weight: 600;
-      border-radius: 10px;
+      border-radius: 8px;
       cursor: pointer;
       transition: background 0.2s, transform 0.1s;
     }
     button:hover {
-      background: #e11d48;
+      background: #be185d;
     }
     button:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
     button.active {
-      background: #9f1239;
-      box-shadow: 0 0 0 3px #fda4af;
-    }
-    #statusBar {
-      margin-top: 14px;
-      font-weight: 600;
-      color: #9f1239;
-      text-align: center;
+      background: #831843;
+      box-shadow: 0 0 0 3px #f9a8d4;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Весняний сад сакури</h1>
-    <p class="subtitle">Традиція ханамі, магія квітучих дерев та атмосфера пробудження природи</p>
+    <h1>Світ Кави</h1>
+    <p class="subtitle">Інформаційний портал про походження кавових зерен, сорти та культуру кав'ярень</p>
   </header>
 
   <main>
     <section class="info-section">
-      <h2>Символіка весняного цвітіння</h2>
-      <p>У східній культурі період цвітіння сакури — ханамі — здавна вважається святом весни та оновлення. Ніжні квіти розкриваються лише на один-два тижні, нагадуючи про цінність кожної миті, спокій і гармонію з природою. У цей час парки перетворюються на рожеві хмари пелюсток, а ввечері під деревами запалюють традиційні ліхтарики.</p>
-      <div class="cards">
+      <h2>Історія та походження напою</h2>
+      <p>Кава — один із найпопулярніших напоїв у світі, історія якого бере початок на високогір'ях Ефіопії у IX столітті. За легендою, пастух Калді помітив, що його кози стають надзвичайно бадьорими після поїдання червоних ягід з дикого кавового дерева.</p>
+      <p>Згодом культура обсмажування та заварювання зерен поширилася на Аравійський півострів, а в XVII столітті перші кав'ярні відкрилися у Європі, ставши осередками спілкування, науки та мистецтва.</p>
+
+      <div class="facts-row">
+        <div class="fact-badge">
+          <strong>70+ країн</strong>
+          вирощують каву у «кавовому поясі» Землі
+        </div>
+        <div class="fact-badge">
+          <strong>2,25 млрд</strong>
+          чашок кави випивають у світі щодня
+        </div>
+        <div class="fact-badge">
+          <strong>200–220 °C</strong>
+          оптимальна температура обсмажування зерен
+        </div>
+      </div>
+
+      <div class="grid-cards">
         <div class="card">
-          <h3>Пелюстки сакури</h3>
-          <p>Найвідоміший сорт — Сомей Йосіно — вкриває гілки біло-рожевим цвітом ще до появи першого зеленого листя.</p>
+          <h3>Арабіка</h3>
+          <p>Складає близько 60% світового виробництва. Відзначається м'яким смаком, легкою кислинкою та багатим ароматом з нотами фруктів, квітів або шоколаду.</p>
         </div>
         <div class="card">
-          <h3>Весняні метелики</h3>
-          <p>З першим теплом у квітучих алеях з'являються метелики, які у східній поезії символізують легкість, радість і прихід весни.</p>
+          <h3>Робуста</h3>
+          <p>Більш витривалий сорт із насиченим, терпким смаком та вдвічі вищим вмістом кофеїну. Ідеально підходить для класичного еспресо та густої пінки крема.</p>
         </div>
         <div class="card">
-          <h3>Вечірнє підсвічування</h3>
-          <p>Нічне милування квітами має власну назву — йодзакура, коли м'яке світло ліхтарів підкреслює ніжність пелюсток у сутінках.</p>
+          <h3>Альтернативне заварювання</h3>
+          <p>Методи фільтр-кави, пуроверу та френч-пресу дозволяють розкрити тонкі смакові відтінки зерна без використання високого тиску.</p>
         </div>
       </div>
     </section>
 
     <section class="interactive-section">
-      <h2>Атмосфера вечірнього саду</h2>
-      <p style="text-align: center; color: #881337;">Оберіть, як оживити куточок квітучого саду:</p>
-      <div class="garden-stage" id="stage">
-        <div id="butterfly" class="stage-item">🦋</div>
-        <div id="sakura" class="stage-item">🌸</div>
-        <div id="lantern" class="stage-item">🏮</div>
+      <h2>Затишна вітрина кав'ярні</h2>
+      <p>Натискайте на кнопки нижче, щоб оживити елементи ранкової кав'ярні:</p>
+
+      <div class="cafe-stage">
+        <div class="counter-line"></div>
+        <div id="cup" class="cafe-item">☕</div>
+        <div id="bean" class="cafe-item">🫘</div>
+        <div id="croissant" class="cafe-item">🥐</div>
       </div>
 
-      <div class="controls">
-        <button id="btnButterfly">Політ метелика: ВИМК</button>
-        <button id="btnSakura">Кружляння сакури: ВИМК</button>
-        <button id="btnLantern">Сяйво ліхтарика: ВИМК</button>
-        <button id="btnMove">Перелетіти на іншу гілку</button>
-        <button id="btnReset">Повернути спокій у сад</button>
+      <div class="controls-panel">
+        <button id="btnCup">Подача кави: ВИМК</button>
+        <button id="btnBean">Обсмажування зерна: ВИМК</button>
+        <button id="btnCroissant">Аромат випічки: ВИМК</button>
+        <button id="btnShiftCup">Посунути чашку по стійці</button>
+        <button id="btnReset">Скинути все</button>
       </div>
-      <p id="statusBar">У саду панує тиша — торкніться кнопок, щоб оживити весну</p>
     </section>
   </main>
 
   <script>
-    const butterfly = document.getElementById('butterfly');
-    const sakura = document.getElementById('sakura');
-    const lantern = document.getElementById('lantern');
-    const statusBar = document.getElementById('statusBar');
+    const cup = document.getElementById('cup');
+    const bean = document.getElementById('bean');
+    const croissant = document.getElementById('croissant');
 
-    const btnButterfly = document.getElementById('btnButterfly');
-    const btnSakura = document.getElementById('btnSakura');
-    const btnLantern = document.getElementById('btnLantern');
-    const btnMove = document.getElementById('btnMove');
+    const btnCup = document.getElementById('btnCup');
+    const btnBean = document.getElementById('btnBean');
+    const btnCroissant = document.getElementById('btnCroissant');
+    const btnShiftCup = document.getElementById('btnShiftCup');
     const btnReset = document.getElementById('btnReset');
 
-    let butterflyX = 50;
+    let cupPosition = 60;
 
-    function toggleElementAnimation(element, button, animClass, label, statusText) {
-      element.classList.toggle(animClass);
-      const isEnabled = element.classList.contains(animClass);
-      button.textContent = `${label}: ${isEnabled ? 'УВІМК' : 'ВИМК'}`;
-      button.classList.toggle('active', isEnabled);
-      statusBar.textContent = isEnabled ? statusText : 'У саду стало тихіше';
-    }
-
-    btnButterfly.addEventListener('click', () => {
-      toggleElementAnimation(
-        butterfly,
-        btnButterfly,
-        'flutter-anim',
-        'Політ метелика',
-        'Метелик легко пурхає між квітучими гілками'
-      );
+    btnCup.addEventListener('click', () => {
+      cup.classList.toggle('steam-anim');
+      const isActive = cup.classList.contains('steam-anim');
+      btnCup.textContent = `Подача кави: ${isActive ? 'УВІМК' : 'ВИМК'}`;
+      btnCup.classList.toggle('active', isActive);
     });
 
-    btnSakura.addEventListener('click', () => {
-      toggleElementAnimation(
-        sakura,
-        btnSakura,
-        'spin-anim',
-        'Кружляння сакури',
-        'Квітка сакури плавно кружляє на весняному вітрі'
-      );
+    btnBean.addEventListener('click', () => {
+      bean.classList.toggle('roast-anim');
+      const isActive = bean.classList.contains('roast-anim');
+      btnBean.textContent = `Обсмажування зерна: ${isActive ? 'УВІМК' : 'ВИМК'}`;
+      btnBean.classList.toggle('active', isActive);
     });
 
-    btnLantern.addEventListener('click', () => {
-      toggleElementAnimation(
-        lantern,
-        btnLantern,
-        'glow-anim',
-        'Сяйво ліхтарика',
-        'Садовий ліхтарик засвітився теплим вечірнім сяйвом'
-      );
+    btnCroissant.addEventListener('click', () => {
+      croissant.classList.toggle('warm-anim');
+      const isActive = croissant.classList.contains('warm-anim');
+      btnCroissant.textContent = `Аромат випічки: ${isActive ? 'УВІМК' : 'ВИМК'}`;
+      btnCroissant.classList.toggle('active', isActive);
     });
 
-    btnMove.addEventListener('click', () => {
-      butterflyX += 65;
-      if (butterflyX > 620) {
-        butterflyX = 50;
+    btnShiftCup.addEventListener('click', () => {
+      cupPosition += 60;
+      if (cupPosition > 540) {
+        cupPosition = 60;
       }
-      butterfly.style.left = `${butterflyX}px`;
-      statusBar.textContent = 'Метелик перелетів на сусідню гілку сакури';
+      cup.style.left = `${cupPosition}px`;
     });
 
     btnReset.addEventListener('click', () => {
-      butterfly.className = 'stage-item';
-      sakura.className = 'stage-item';
-      lantern.className = 'stage-item';
+      cup.className = 'cafe-item';
+      bean.className = 'cafe-item';
+      croissant.className = 'cafe-item';
 
-      btnButterfly.textContent = 'Політ метелика: ВИМК';
-      btnSakura.textContent = 'Кружляння сакури: ВИМК';
-      btnLantern.textContent = 'Сяйво ліхтарика: ВИМК';
+      btnCup.textContent = 'Подача кави: ВИМК';
+      btnBean.textContent = 'Обсмажування зерна: ВИМК';
+      btnCroissant.textContent = 'Аромат випічки: ВИМК';
 
-      btnButterfly.classList.remove('active');
-      btnSakura.classList.remove('active');
-      btnLantern.classList.remove('active');
+      btnCup.classList.remove('active');
+      btnBean.classList.remove('active');
+      btnCroissant.classList.remove('active');
 
-      butterflyX = 50;
-      butterfly.style.left = '50px';
-      statusBar.textContent = 'У саду знову панує весняний спокій';
+      cupPosition = 60;
+      cup.style.left = '60px';
     });
   </script>
 </body>
