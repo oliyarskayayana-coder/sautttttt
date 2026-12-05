@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Весняний сад сакури — Атмосфера цвітіння</title>
+  <title>Весняний сад сакури — Мистецтво ханамі</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,13 +14,13 @@
       background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
       color: #4c0519;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       padding-bottom: 50px;
     }
     header {
       background: linear-gradient(180deg, #fecdd3 0%, #fff1f2 100%);
       text-align: center;
-      padding: 40px 20px 26px;
+      padding: 42px 20px 28px;
       border-bottom: 2px solid #fda4af;
     }
     h1 {
@@ -158,32 +158,32 @@
 <body>
   <header>
     <h1>Весняний сад сакури</h1>
-    <p class="subtitle">Традиції милування квітами та жива атмосфера весни</p>
+    <p class="subtitle">Традиція ханамі, магія квітучих дерев та атмосфера пробудження природи</p>
   </header>
 
   <main>
     <section class="info-section">
       <h2>Символіка весняного цвітіння</h2>
-      <p>У японській культурі період цвітіння сакури — ханамі — символізує оновлення природи, легкість і швидкоплинну красу кожної миті. Весняні сади наповнюються ніжним ароматом пелюсток, теплим світлом ліхтариків і тихим шелестом вітру.</p>
+      <p>У східній культурі період цвітіння сакури — ханамі — здавна вважається святом весни та оновлення. Ніжні квіти розкриваються лише на один-два тижні, нагадуючи про цінність кожної миті, спокій і гармонію з природою. У цей час парки перетворюються на рожеві хмари пелюсток, а ввечері під деревами запалюють традиційні ліхтарики.</p>
       <div class="cards">
         <div class="card">
-          <h3>Цвіт сакури</h3>
-          <p>Ніжно-рожеві пелюстки розквітають на кілька днів, нагадуючи про гармонію та пробудження весни.</p>
+          <h3>Пелюстки сакури</h3>
+          <p>Найвідоміший сорт — Сомей Йосіно — вкриває гілки біло-рожевим цвітом ще до появи першого зеленого листя.</p>
         </div>
         <div class="card">
-          <h3>Весняний метелик</h3>
-          <p>Символ легкості та змін, що пурхає між квітучими гілками у сонячну погоду.</p>
+          <h3>Весняні метелики</h3>
+          <p>З першим теплом у квітучих алеях з'являються метелики, які у східній поезії символізують легкість, радість і прихід весни.</p>
         </div>
         <div class="card">
-          <h3>Садовий ліхтарик</h3>
-          <p>М'яке вечірнє сяйво традиційних ліхтарів створює затишок на алеях вечірнього парку.</p>
+          <h3>Вечірнє підсвічування</h3>
+          <p>Нічне милування квітами має власну назву — йодзакура, коли м'яке світло ліхтарів підкреслює ніжність пелюсток у сутінках.</p>
         </div>
       </div>
     </section>
 
     <section class="interactive-section">
-      <h2>Прогулянка садом</h2>
-      <p style="text-align: center; color: #881337;">Оживіть елементи весняного саду за допомогою кнопок нижче:</p>
+      <h2>Атмосфера вечірнього саду</h2>
+      <p style="text-align: center; color: #881337;">Оберіть, як оживити куточок квітучого саду:</p>
       <div class="garden-stage" id="stage">
         <div id="butterfly" class="stage-item">🦋</div>
         <div id="sakura" class="stage-item">🌸</div>
@@ -194,10 +194,10 @@
         <button id="btnButterfly">Політ метелика: ВИМК</button>
         <button id="btnSakura">Кружляння сакури: ВИМК</button>
         <button id="btnLantern">Сяйво ліхтарика: ВИМК</button>
-        <button id="btnMove">Перелетіти далі</button>
-        <button id="btnReset">Повернути як було</button>
+        <button id="btnMove">Перелетіти на іншу гілку</button>
+        <button id="btnReset">Повернути спокій у сад</button>
       </div>
-      <p id="statusBar">Сад у спокої — оберіть дію для елементів</p>
+      <p id="statusBar">У саду панує тиша — торкніться кнопок, щоб оживити весну</p>
     </section>
   </main>
 
@@ -220,7 +220,7 @@
       const isEnabled = element.classList.contains(animClass);
       button.textContent = `${label}: ${isEnabled ? 'УВІМК' : 'ВИМК'}`;
       button.classList.toggle('active', isEnabled);
-      statusBar.textContent = isEnabled ? statusText : 'Анімацію призупинено';
+      statusBar.textContent = isEnabled ? statusText : 'У саду стало тихіше';
     }
 
     btnButterfly.addEventListener('click', () => {
@@ -229,7 +229,7 @@
         btnButterfly,
         'flutter-anim',
         'Політ метелика',
-        'Метелик легко пурхає над квітами'
+        'Метелик легко пурхає між квітучими гілками'
       );
     });
 
@@ -239,7 +239,7 @@
         btnSakura,
         'spin-anim',
         'Кружляння сакури',
-        'Квітка сакури плавно кружляє на вітрі'
+        'Квітка сакури плавно кружляє на весняному вітрі'
       );
     });
 
@@ -249,7 +249,7 @@
         btnLantern,
         'glow-anim',
         'Сяйво ліхтарика',
-        'Вечірній ліхтарик засвітився теплим сяйвом'
+        'Садовий ліхтарик засвітився теплим вечірнім сяйвом'
       );
     });
 
@@ -259,7 +259,7 @@
         butterflyX = 50;
       }
       butterfly.style.left = `${butterflyX}px`;
-      statusBar.textContent = 'Метелик перелетів на нову гілку';
+      statusBar.textContent = 'Метелик перелетів на сусідню гілку сакури';
     });
 
     btnReset.addEventListener('click', () => {
@@ -277,7 +277,7 @@
 
       butterflyX = 50;
       butterfly.style.left = '50px';
-      statusBar.textContent = 'Сад у спокої — усе повернуто на початкові місця';
+      statusBar.textContent = 'У саду знову панує весняний спокій';
     });
   </script>
 </body>
