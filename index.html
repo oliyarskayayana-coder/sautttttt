@@ -1,324 +1,564 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Світ Кави — Історія, сорти та мистецтво приготування</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Створення реалістичних персонажів у відеоіграх</title>
   <style>
+    :root {
+      --bg: #141018;
+      --surface: #1e1724;
+      --surface-2: #281e30;
+      --text: #f7eef4;
+      --muted: #cbb9c7;
+      --accent: #ff85a2;
+      --accent-soft: rgba(255, 133, 162, 0.16);
+      --border: rgba(255, 182, 193, 0.22);
+    }
+
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background: #fdf6f6;
-      color: #3b1d26;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      line-height: 1.65;
-      padding-bottom: 50px;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #271829 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
     }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
     header {
-      background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 50%, #f9a8d4 100%);
-      text-align: center;
-      padding: 46px 20px 34px;
-      border-bottom: 2px solid #f472b6;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(20, 16, 24, 0.8);
+      border-bottom: 1px solid var(--border);
     }
-    h1 {
-      font-size: 2.6rem;
-      color: #831843;
-      margin-bottom: 10px;
-    }
-    .subtitle {
-      color: #9d174d;
-      font-size: 1.1rem;
-      max-width: 650px;
+
+    .nav {
+      max-width: 1060px;
       margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    main {
-      max-width: 920px;
-      margin: 28px auto 0;
-      padding: 0 20px;
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text);
     }
-    .info-section {
-      background: #ffffff;
-      border: 1px solid #fbcfe8;
-      border-radius: 14px;
-      padding: 28px;
-      margin-bottom: 26px;
-      box-shadow: 0 6px 20px rgba(157, 23, 77, 0.06);
-    }
-    .info-section h2 {
-      color: #be185d;
-      margin-bottom: 14px;
-      border-bottom: 2px solid #fce7f3;
-      padding-bottom: 6px;
-    }
-    .info-section p + p {
-      margin-top: 12px;
-    }
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
       gap: 18px;
-      margin-top: 20px;
+      font-size: 0.95rem;
     }
+
+    main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 40px 20px 90px;
+    }
+
+    .hero {
+      padding: 36px 28px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255, 133, 162, 0.16), rgba(30, 23, 36, 0.9));
+      border: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #ffd6e0;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.15;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    section {
+      margin-bottom: 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
     .card {
-      background: #fff5f7;
-      padding: 20px;
-      border-radius: 10px;
-      border-left: 4px solid #ec4899;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transform-style: preserve-3d;
     }
-    .card h3 {
-      color: #9d174d;
-      margin-bottom: 8px;
+
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
-    .facts-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 18px;
+
+    /* Анімація 3D-сканування */
+    .scan-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      align-items: center;
     }
-    .fact-badge {
-      flex: 1 1 180px;
-      background: #fce7f3;
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
-    }
-    .fact-badge strong {
-      display: block;
-      font-size: 1.4rem;
-      color: #be185d;
-    }
-    /* Інтерактивна вітрина кав'ярні */
-    .interactive-section {
-      background: #ffffff;
-      border: 2px solid #f472b6;
-      border-radius: 14px;
-      padding: 26px;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(190, 24, 93, 0.08);
-    }
-    .interactive-section h2 {
-      color: #be185d;
-      margin-bottom: 8px;
-    }
-    .cafe-stage {
+
+    .scan-card {
       position: relative;
-      width: 100%;
-      height: 320px;
-      background: linear-gradient(180deg, #fff1f2 0%, #fce7f3 75%, #f5d0fe 100%);
-      border-radius: 12px;
-      border: 1px solid #f9a8d4;
+      border-radius: 18px;
       overflow: hidden;
-      margin: 20px 0;
-    }
-    .counter-line {
-      position: absolute;
-      bottom: 0;
-      width: 100%;
-      height: 48px;
-      background: #fbcfe8;
-      border-top: 2px solid #f472b6;
-    }
-    .cafe-item {
-      position: absolute;
-      user-select: none;
-      transition: left 0.35s ease, transform 0.35s ease;
-    }
-    #cup {
-      left: 60px;
-      bottom: 42px;
-      font-size: 3.6rem;
-    }
-    #bean {
-      left: 50%;
-      top: 48px;
-      transform: translateX(-50%);
-      font-size: 3.4rem;
-    }
-    #croissant {
-      right: 70px;
-      bottom: 44px;
-      font-size: 3.5rem;
-    }
-    /* Нові анімації */
-    .sway-anim {
-      animation: cupSway 2.4s infinite ease-in-out;
-    }
-    .hop-anim {
-      animation: beanHop 1.4s infinite ease-in-out;
-    }
-    .swing-anim {
-      transform-origin: top center;
-      animation: croissantSwing 2s infinite ease-in-out;
-    }
-    @keyframes cupSway {
-      0%   { transform: translateX(0) rotate(0deg); }
-      25%  { transform: translateX(18px) rotate(10deg); }
-      75%  { transform: translateX(-18px) rotate(-10deg); }
-      100% { transform: translateX(0) rotate(0deg); }
-    }
-    @keyframes beanHop {
-      0%, 100% { transform: translate(-50%, 0) scale(1); }
-      50%      { transform: translate(-50%, 65px) scale(1.15); }
-    }
-    @keyframes croissantSwing {
-      0%, 100% { transform: rotate(0deg); }
-      30%      { transform: rotate(18deg); }
-      70%      { transform: rotate(-18deg); }
-    }
-    .controls-panel {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      min-height: 260px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      align-items: center;
       justify-content: center;
     }
-    button {
-      background: #db2777;
-      color: #ffffff;
-      border: none;
-      padding: 10px 18px;
-      font-size: 0.95rem;
-      font-weight: 600;
+
+    .scan-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scan-beam {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #ff85a2, #ffd6e0, #ff85a2, transparent);
+      box-shadow: 0 0 14px #ff85a2;
+      animation: scanMove 3.2s ease-in-out infinite;
+    }
+
+    .scan-hud {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
       border-radius: 8px;
+      background: rgba(20, 16, 24, 0.78);
+      color: #ffd6e0;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    @keyframes scanMove {
+      0%   { top: 0%; opacity: 0.25; }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { top: 100%; opacity: 0.25; }
+    }
+
+    /* Маркери Motion Capture */
+    .mocap-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+
+    .mocap-dot {
+      position: relative;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ff4d79;
+      flex-shrink: 0;
+    }
+
+    .mocap-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid #ff4d79;
+      animation: mocapPulse 1.6s infinite;
+    }
+
+    @keyframes mocapPulse {
+      0%   { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    /* Анімовані шкали етапів */
+    .pipeline-box {
+      padding: 24px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .pipe-item {
+      margin-bottom: 16px;
+    }
+
+    .pipe-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .pipe-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .pipe-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .pipe-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff85a2, #ffc2d1);
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Слайдер До / Після */
+    .compare-box {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      height: 420px;
+      margin: 18px auto 0;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      user-select: none;
+      cursor: ew-resize;
+    }
+
+    .compare-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .compare-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      border-right: 3px solid var(--accent);
+    }
+
+    .compare-overlay .compare-img {
+      width: 820px;
+      max-width: none;
+    }
+
+    .compare-slider {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #141018;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    /* Блок Джерела */
+    .sources-section {
+      padding: 24px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+    }
+
+    .sources-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 44px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Кнопка режиму 3D-сітки */
+    #wireframeBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #141018;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
-    button:hover {
-      background: #be185d;
+
+    body.wireframe-mode * {
+      outline: 1px dashed rgba(255, 133, 162, 0.7) !important;
+      background-color: rgba(255, 182, 193, 0.05) !important;
     }
-    button:active {
-      transform: scale(0.97);
-    }
-    button.active {
-      background: #831843;
-      box-shadow: 0 0 0 3px #f9a8d4;
+
+    @media (max-width: 860px) {
+      .compare-overlay .compare-img {
+        width: 100vw;
+      }
+      .compare-box {
+        height: 300px;
+      }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Світ Кави</h1>
-    <p class="subtitle">Інформаційний портал про походження кавових зерен, сорти та культуру кав'ярень</p>
+    <nav class="nav">
+      <a href="#" class="brand">Realistic Characters</a>
+      <div class="nav-links">
+        <a href="#tech">Технології</a>
+        <a href="#scan-anim">Анімації</a>
+        <a href="#compare">До / Після</a>
+        <a href="#sources">Джерела</a>
+      </div>
+    </nav>
   </header>
 
   <main>
-    <section class="info-section">
-      <h2>Історія та походження напою</h2>
-      <p>Кава — один із найпопулярніших напоїв у світі, історія якого бере початок на високогір'ях Ефіопії у IX столітті. За легендою, пастух Калді помітив, що його кози стають надзвичайно бадьорими після поїдання червоних ягід з дикого кавового дерева.</p>
-      <p>Згодом культура обсмажування та заварювання зерен поширилася на Аравійський півострів, а в XVII столітті перші кав'ярні відкрилися у Європі, ставши осередками спілкування, науки та мистецтва.</p>
-
-      <div class="facts-row">
-        <div class="fact-badge">
-          <strong>70+ країн</strong>
-          вирощують каву у «кавовому поясі» Землі
-        </div>
-        <div class="fact-badge">
-          <strong>2,25 млрд</strong>
-          чашок кави випивають у світі щодня
-        </div>
-        <div class="fact-badge">
-          <strong>200–220 °C</strong>
-          оптимальна температура обсмажування зерен
-        </div>
+    <section class="hero">
+      <span class="badge">Game Dev &amp; 3D Graphics</span>
+      <h1>Технології створення реалістичних персонажів у відеоіграх</h1>
+      <p>
+        Огляд ключових етапів і технологій, які дозволяють перетворити 3D-модель на живого та переконливого персонажа в сучасному ігровому рушії.
+      </p>
+      <div class="mocap-demo">
+        <span class="mocap-dot"></span>
+        <span>Real-Time Pipeline: Mesh • Shaders • Motion Capture</span>
       </div>
+    </section>
 
-      <div class="grid-cards">
-        <div class="card">
-          <h3>Арабіка</h3>
-          <p>Складає близько 60% світового виробництва. Відзначається м'яким смаком, легкою кислинкою та багатим ароматом з нотами фруктів, квітів або шоколаду.</p>
+    <section id="tech">
+      <h2>Основні технології</h2>
+      <div class="grid">
+        <article class="card tilt-card">
+          <h3>3D-скульптинг і сітка</h3>
+          <p>Створення детальної геометрії, анатомії та оптимізованої топології для коректної деформації під час рухів.</p>
+        </article>
+        <article class="card tilt-card">
+          <h3>Текстури та PBR-матеріали</h3>
+          <p>Пропрацювання пор шкіри, шорсткості, блиску та мікрорельєфу, щоб поверхня реагувала на світло як справжня.</p>
+        </article>
+        <article class="card tilt-card">
+          <h3>Motion Capture і міміка</h3>
+          <p>Запис рухів акторів і лицьових емоцій для природної анімації в катсценах та ігровому процесі.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="scan-anim">
+      <h2>Візуалізація процесу та етапів</h2>
+      <div class="scan-wrapper">
+        <div class="scan-card">
+          <img src="ПОСИЛАННЯ_НА_КАРТИНКУ_ПЕРСОНАЖА.jpg" alt="3D персонаж" class="scan-img" />
+          <div class="scan-beam"></div>
+          <div class="scan-hud">3D SCAN // MESH &amp; SHADERS</div>
         </div>
-        <div class="card">
-          <h3>Робуста</h3>
-          <p>Більш витривалий сорт із насиченим, терпким смаком та вдвічі вищим вмістом кофеїну. Ідеально підходить для класичного еспресо та густої пінки крема.</p>
-        </div>
-        <div class="card">
-          <h3>Альтернативне заварювання</h3>
-          <p>Методи фільтр-кави, пуроверу та френч-пресу дозволяють розкрити тонкі смакові відтінки зерна без використання високого тиску.</p>
+
+        <div class="pipeline-box" id="pipelineBox">
+          <h3>Вплив етапів на реалістичність</h3>
+          <div class="pipe-item" data-percent="95">
+            <div class="pipe-label"><span>Скульптинг і деталізація</span><span>95%</span></div>
+            <div class="pipe-track"><div class="pipe-fill"></div></div>
+          </div>
+          <div class="pipe-item" data-percent="90">
+            <div class="pipe-label"><span>Текстури та шейдери</span><span>90%</span></div>
+            <div class="pipe-track"><div class="pipe-fill"></div></div>
+          </div>
+          <div class="pipe-item" data-percent="88">
+            <div class="pipe-label"><span>Motion Capture і міміка</span><span>88%</span></div>
+            <div class="pipe-track"><div class="pipe-fill"></div></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="interactive-section">
-      <h2>Затишна вітрина кав'ярні</h2>
-      <p>Натискайте на кнопки нижче, щоб оживити елементи ранкової кав'ярні:</p>
-
-      <div class="cafe-stage">
-        <div class="counter-line"></div>
-        <div id="cup" class="cafe-item">☕</div>
-        <div id="bean" class="cafe-item">🫘</div>
-        <div id="croissant" class="cafe-item">🥐</div>
+    <section id="compare">
+      <h2>Порівняння: До і Після</h2>
+      <p>Потягни повзунок ліворуч або праворуч, щоб порівняти базову модель та фінальний вигляд.</p>
+      <div class="compare-box" id="compareBox">
+        <img src="ПОСИЛАННЯ_НА_ФІНАЛЬНИЙ_РЕНДЕР.jpg" alt="Фінальний рендер" class="compare-img" />
+        <div class="compare-overlay" id="compareOverlay">
+          <img src="ПОСИЛАННЯ_НА_3D_СІТКУ.jpg" alt="3D сітка" class="compare-img" />
+        </div>
+        <div class="compare-slider" id="compareSlider">↔</div>
       </div>
+    </section>
 
-      <div class="controls-panel">
-        <button id="btnCup">Похитування чашки: ВИМК</button>
-        <button id="btnBean">Стрибки зерна: ВИМК</button>
-        <button id="btnCroissant">Погойдування круасана: ВИМК</button>
-        <button id="btnShiftCup">Посунути чашку по стійці</button>
-        <button id="btnReset">Скинути все</button>
-      </div>
+    <section id="sources" class="sources-section">
+      <h2>Джерела</h2>
+      <ul class="sources-list">
+        <li><strong>Документація ігрових рушіїв:</strong> матеріали про рендеринг персонажів, освітлення та системи створення персонажів.</li>
+        <li><strong>3D-графіка та текстурування:</strong> огляди процесів скульптигу, ретопології, PBR-матеріалів та 3D-сканування.</li>
+        <li><strong>Анімація та Motion Capture:</strong> матеріали про захоплення рухів тіла та лицьової міміки в геймдеві.</li>
+        <li><strong>Медіаматеріали:</strong> додай сюди точні посилання на використані зображення або референси.</li>
+      </ul>
     </section>
   </main>
 
+  <footer>
+    Навчальний вебпроєкт • Опубліковано на GitHub Pages
+  </footer>
+
+  <button id="wireframeBtn">🧊 Режим 3D-сітки</button>
+
   <script>
-    const cup = document.getElementById('cup');
-    const bean = document.getElementById('bean');
-    const croissant = document.getElementById('croissant');
-
-    const btnCup = document.getElementById('btnCup');
-    const btnBean = document.getElementById('btnBean');
-    const btnCroissant = document.getElementById('btnCroissant');
-    const btnShiftCup = document.getElementById('btnShiftCup');
-    const btnReset = document.getElementById('btnReset');
-
-    let cupPosition = 60;
-
-    btnCup.addEventListener('click', () => {
-      cup.classList.toggle('sway-anim');
-      const isActive = cup.classList.contains('sway-anim');
-      btnCup.textContent = `Похитування чашки: ${isActive ? 'УВІМК' : 'ВИМК'}`;
-      btnCup.classList.toggle('active', isActive);
+    // 3D-нахил карток
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -8;
+        const rotateY = ((x - centerX) / centerX) * 8;
+        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) scale(1)';
+      });
     });
 
-    btnBean.addEventListener('click', () => {
-      bean.classList.toggle('hop-anim');
-      const isActive = bean.classList.contains('hop-anim');
-      btnBean.textContent = `Стрибки зерна: ${isActive ? 'УВІМК' : 'ВИМК'}`;
-      btnBean.classList.toggle('active', isActive);
-    });
+    // Анімація шкал при появі в полі зору
+    const pipelineBox = document.getElementById('pipelineBox');
+    if (pipelineBox) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.pipe-item').forEach(item => {
+              const fill = item.querySelector('.pipe-fill');
+              const pct = item.getAttribute('data-percent');
+              fill.style.width = pct + '%';
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      observer.observe(pipelineBox);
+    }
 
-    btnCroissant.addEventListener('click', () => {
-      croissant.classList.toggle('swing-anim');
-      const isActive = croissant.classList.contains('swing-anim');
-      btnCroissant.textContent = `Погойдування круасана: ${isActive ? 'УВІМК' : 'ВИМК'}`;
-      btnCroissant.classList.toggle('active', isActive);
-    });
+    // Слайдер До / Після
+    const box = document.getElementById('compareBox');
+    const overlay = document.getElementById('compareOverlay');
+    const slider = document.getElementById('compareSlider');
+    let isDragging = false;
 
-    btnShiftCup.addEventListener('click', () => {
-      cupPosition += 60;
-      if (cupPosition > 540) {
-        cupPosition = 60;
-      }
-      cup.style.left = `${cupPosition}px`;
-    });
+    function moveSlider(x) {
+      if (!box || !overlay || !slider) return;
+      const rect = box.getBoundingClientRect();
+      let pos = ((x - rect.left) / rect.width) * 100;
+      pos = Math.max(0, Math.min(100, pos));
+      overlay.style.width = pos + '%';
+      slider.style.left = pos + '%';
+    }
 
-    btnReset.addEventListener('click', () => {
-      cup.className = 'cafe-item';
-      bean.className = 'cafe-item';
-      croissant.className = 'cafe-item';
+    if (box) {
+      box.addEventListener('mousedown', () => isDragging = true);
+      window.addEventListener('mouseup', () => isDragging = false);
+      window.addEventListener('mousemove', (e) => {
+        if (isDragging) moveSlider(e.clientX);
+      });
+      box.addEventListener('touchmove', (e) => {
+        moveSlider(e.touches[0].clientX);
+      });
+    }
 
-      btnCup.textContent = 'Похитування чашки: ВИМК';
-      btnBean.textContent = 'Стрибки зерна: ВИМК';
-      btnCroissant.textContent = 'Погойдування круасана: ВИМК';
-
-      btnCup.classList.remove('active');
-      btnBean.classList.remove('active');
-      btnCroissant.classList.remove('active');
-
-      cupPosition = 60;
-      cup.style.left = '60px';
-    });
+    // Режим 3D-сітки
+    const wireBtn = document.getElementById('wireframeBtn');
+    if (wireBtn) {
+      wireBtn.addEventListener('click', () => {
+        document.body.classList.toggle('wireframe-mode');
+        wireBtn.textContent = document.body.classList.contains('wireframe-mode')
+          ? '✨ Звичайний вигляд'
+          : '🧊 Режим 3D-сітки';
+      });
+    }
   </script>
 </body>
 </html>
