@@ -1,1 +1,422 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квітуча Сакура — Символ весни, історія та традиції</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #fff5f8;
+      color: #4a152b;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.65;
+      padding-bottom: 50px;
+    }
+    header {
+      background: linear-gradient(135deg, #ffe4ec 0%, #fbcfe8 55%, #f9a8d4 100%);
+      text-align: center;
+      padding: 46px 20px 34px;
+      border-bottom: 2px solid #f472b6;
+    }
+    h1 {
+      font-size: 2.6rem;
+      color: #831843;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #9d174d;
+      font-size: 1.1rem;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+    .survey-link-wrap {
+      margin-top: 18px;
+    }
+    .survey-link-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #ffffff;
+      color: #be185d;
+      border: 2px solid #db2777;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .survey-link-btn:hover {
+      background: #db2777;
+      color: #ffffff;
+    }
+    main {
+      max-width: 920px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+    .info-section {
+      background: #ffffff;
+      border: 1px solid #fbcfe8;
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 26px;
+      box-shadow: 0 6px 20px rgba(157, 23, 77, 0.06);
+    }
+    .info-section h2 {
+      color: #be185d;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #fce7f3;
+      padding-bottom: 6px;
+    }
+    .info-section p + p {
+      margin-top: 12px;
+    }
+    .facts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .fact-badge {
+      flex: 1 1 180px;
+      background: #fce7f3;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .fact-badge strong {
+      display: block;
+      font-size: 1.4rem;
+      color: #be185d;
+    }
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .card {
+      background: #fff5f7;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #ec4899;
+    }
+    .card h3 {
+      color: #9d174d;
+      margin-bottom: 8px;
+    }
 
+    /* Інтерактивна анімація внизу сайту — Сад сакури */
+    .interactive-section {
+      background: #ffffff;
+      border: 2px solid #f472b6;
+      border-radius: 14px;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(190, 24, 93, 0.08);
+    }
+    .interactive-section h2 {
+      color: #be185d;
+      margin-bottom: 8px;
+    }
+    .sakura-garden {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      background: linear-gradient(180deg, #ffe4e6 0%, #fce7f3 68%, #fbcfe8 100%);
+      border-radius: 12px;
+      border: 1px solid #f9a8d4;
+      overflow: hidden;
+      margin: 20px 0;
+      transition: background 0.6s ease;
+    }
+    .sakura-garden.evening {
+      background: linear-gradient(180deg, #3b0764 0%, #701a75 65%, #9d174d 100%);
+    }
+    .sakura-garden.sunny {
+      background: linear-gradient(180deg, #e0f2fe 0%, #fce7f3 70%, #fbcfe8 100%);
+    }
+
+    /* Пагорб внизу сцени */
+    .garden-hill {
+      position: absolute;
+      bottom: -25px;
+      left: -5%;
+      width: 110%;
+      height: 75px;
+      background: linear-gradient(180deg, #f9a8d4 0%, #f472b6 100%);
+      border-radius: 50% 50% 0 0;
+    }
+
+    /* Квітуча гілка сакури зліва зверху */
+    .branch-group {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      transform-origin: top left;
+      transition: transform 0.3s ease;
+    }
+    .branch-group.breeze {
+      animation: branchSway 3.2s infinite ease-in-out;
+    }
+    @keyframes branchSway {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(6deg); }
+    }
+    .blossom-cluster {
+      font-size: 3.1rem;
+      letter-spacing: -6px;
+      user-select: none;
+      filter: drop-shadow(0 4px 8px rgba(190, 24, 93, 0.2));
+    }
+
+    /* Японський ліхтарик справа */
+    .lantern-wrap {
+      position: absolute;
+      top: 14px;
+      right: 48px;
+      transform-origin: top center;
+      user-select: none;
+    }
+    .lantern-wrap.swing {
+      animation: lanternPendulum 2.8s infinite ease-in-out;
+    }
+    @keyframes lanternPendulum {
+      0%, 100% { transform: rotate(-9deg); }
+      50%      { transform: rotate(9deg); }
+    }
+    .lantern-body {
+      font-size: 3.3rem;
+      transition: filter 0.4s ease, transform 0.4s ease;
+    }
+    .lantern-body.glow {
+      filter: drop-shadow(0 0 18px #fde047) drop-shadow(0 0 30px #f43f5e);
+      transform: scale(1.12);
+    }
+
+    /* Пелюстки сакури, що падають */
+    .petal {
+      position: absolute;
+      top: -30px;
+      width: 14px;
+      height: 10px;
+      background: radial-gradient(circle at 30% 30%, #fff1f2, #f472b6);
+      border-radius: 12px 2px 12px 2px;
+      opacity: 0.9;
+      pointer-events: none;
+      animation: petalFall linear forwards;
+    }
+    @keyframes petalFall {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.95;
+      }
+      50% {
+        transform: translateY(175px) translateX(35px) rotate(180deg);
+      }
+      100% {
+        transform: translateY(365px) translateX(-20px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .controls-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    button {
+      background: #db2777;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button:hover {
+      background: #be185d;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    button.active {
+      background: #831843;
+      box-shadow: 0 0 0 3px #f9a8d4;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Квітуча Сакура</h1>
+    <p class="subtitle">Інформаційний портал про японську вишню, традицію милування квітами Ханамі та символіку весни</p>
+    <div class="survey-link-wrap">
+      <a href="survey.php" class="survey-link-btn">Пройти анкету про Ханамі →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="info-section">
+      <h2>Феномен цвітіння та культура Ханамі</h2>
+      <p>Сакура — декоративна японська вишня, цвітіння якої щовесни перетворює парки та вулиці на рожеві хмари. У японській культурі цей короткий, але надзвичайно яскравий період символізує оновлення життя, красу моменту та гармонію з природою.</p>
+      <p>Багатовікова традиція милування квітами сакури називається <strong>Ханамі</strong>. Щороку метеорологічні служби складають спеціальний «прогноз фронту цвітіння», який рухається з півдня країни на північ.</p>
+
+      <div class="facts-row">
+        <div class="fact-badge">
+          <strong>200+ сортів</strong>
+          сакури вирощують у різних регіонах Японії
+        </div>
+        <div class="fact-badge">
+          <strong>7–10 днів</strong>
+          триває пік цвітіння одного дерева
+        </div>
+        <div class="fact-badge">
+          <strong>Кінець березня</strong>
+          традиційний початок сезону цвітіння в Токіо
+        </div>
+      </div>
+
+      <div class="grid-cards">
+        <div class="card">
+          <h3>Сомей Йосіно</h3>
+          <p>Найпоширеніший сорт сакури з п'ятьма ніжно-рожевими пелюстками, які розпускаються ще до появи зеленого листя на гілках.</p>
+        </div>
+        <div class="card">
+          <h3>Сідарезакура</h3>
+          <p>Плакуча сакура з довгими гнучкими гілками, що спадають донизу водоспадом рожевих суцвіть і цвітуть на тиждень раніше за інші сорти.</p>
+        </div>
+        <div class="card">
+          <h3>Йозакура</h3>
+          <p>Традиція вечірнього милування сакурою при світлі паперових ліхтариків, коли пелюстки набувають загадкового сяйва.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="interactive-section">
+      <h2>Весняний сад сакури</h2>
+      <p>Керуйте природними явищами у саду за допомогою кнопок нижче:</p>
+
+      <div class="sakura-garden" id="sakuraGarden">
+        <div class="branch-group" id="branchGroup">
+          <div class="blossom-cluster">🌸🌸🌸</div>
+        </div>
+
+        <div class="lantern-wrap" id="lanternWrap">
+          <div class="lantern-body" id="lanternBody">🏮</div>
+        </div>
+
+        <div class="garden-hill"></div>
+      </div>
+
+      <div class="controls-panel">
+        <button id="btnPetals">Листопад пелюсток: ВИМК</button>
+        <button id="btnBreeze">Весняний вітер: ВИМК</button>
+        <button id="btnLantern">Ліхтарик Йозакура: ВИМК</button>
+        <button id="btnSky">Небо: Світанок</button>
+        <button id="btnReset">Скинути все</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const sakuraGarden = document.getElementById('sakuraGarden');
+    const branchGroup = document.getElementById('branchGroup');
+    const lanternWrap = document.getElementById('lanternWrap');
+    const lanternBody = document.getElementById('lanternBody');
+
+    const btnPetals = document.getElementById('btnPetals');
+    const btnBreeze = document.getElementById('btnBreeze');
+    const btnLantern = document.getElementById('btnLantern');
+    const btnSky = document.getElementById('btnSky');
+    const btnReset = document.getElementById('btnReset');
+
+    let petalInterval = null;
+    let petalsActive = false;
+
+    const skyModes = [
+      { label: 'Світанок', className: '' },
+      { label: 'Сонячний день', className: 'sunny' },
+      { label: 'Вечірні сутінки', className: 'evening' }
+    ];
+    let skyIndex = 0;
+
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      petal.style.left = `${Math.random() * 95}%`;
+      const duration = 3 + Math.random() * 2.5;
+      petal.style.animationDuration = `${duration}s`;
+      sakuraGarden.appendChild(petal);
+
+      setTimeout(() => {
+        petal.remove();
+      }, duration * 1000);
+    }
+
+    btnPetals.addEventListener('click', () => {
+      petalsActive = !petalsActive;
+      if (petalsActive) {
+        createPetal();
+        petalInterval = setInterval(createPetal, 280);
+      } else {
+        clearInterval(petalInterval);
+      }
+      btnPetals.textContent = `Листопад пелюсток: ${petalsActive ? 'УВІМК' : 'ВИМК'}`;
+      btnPetals.classList.toggle('active', petalsActive);
+    });
+
+    btnBreeze.addEventListener('click', () => {
+      branchGroup.classList.toggle('breeze');
+      lanternWrap.classList.toggle('swing');
+      const isActive = branchGroup.classList.contains('breeze');
+      btnBreeze.textContent = `Весняний вітер: ${isActive ? 'УВІМК' : 'ВИМК'}`;
+      btnBreeze.classList.toggle('active', isActive);
+    });
+
+    btnLantern.addEventListener('click', () => {
+      lanternBody.classList.toggle('glow');
+      const isActive = lanternBody.classList.contains('glow');
+      btnLantern.textContent = `Ліхтарик Йозакура: ${isActive ? 'УВІМК' : 'ВИМК'}`;
+      btnLantern.classList.toggle('active', isActive);
+    });
+
+    btnSky.addEventListener('click', () => {
+      skyIndex = (skyIndex + 1) % skyModes.length;
+      sakuraGarden.className = 'sakura-garden';
+      if (skyModes[skyIndex].className) {
+        sakuraGarden.classList.add(skyModes[skyIndex].className);
+      }
+      btnSky.textContent = `Небо: ${skyModes[skyIndex].label}`;
+    });
+
+    btnReset.addEventListener('click', () => {
+      petalsActive = false;
+      clearInterval(petalInterval);
+      document.querySelectorAll('.petal').forEach(p => p.remove());
+
+      branchGroup.classList.remove('breeze');
+      lanternWrap.classList.remove('swing');
+      lanternBody.classList.remove('glow');
+
+      skyIndex = 0;
+      sakuraGarden.className = 'sakura-garden';
+
+      btnPetals.textContent = 'Листопад пелюсток: ВИМК';
+      btnBreeze.textContent = 'Весняний вітер: ВИМК';
+      btnLantern.textContent = 'Ліхтарик Йозакура: ВИМК';
+      btnSky.textContent = 'Небо: Світанок';
+
+      btnPetals.classList.remove('active');
+      btnBreeze.classList.remove('active');
+      btnLantern.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
+```[cite: 2, 4]
